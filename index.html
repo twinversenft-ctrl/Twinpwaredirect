@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twinverse — Twin Worlds</title>
+<style>
+:root{--bg:#050b10;--gold:#d9c58a;--mint:#7ff0a5;--ember:#ff9279}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Arial,Helvetica,sans-serif}
+body{display:grid;place-items:center;background:
+ radial-gradient(ellipse at 48% 42%,rgba(105,176,218,.34),transparent 48%),
+ radial-gradient(ellipse at 78% 18%,rgba(37,91,145,.42),transparent 42%),
+ linear-gradient(145deg,#7caccb 0%,#28577f 34%,#102e4c 72%,#071827 100%)}
+.scene{position:relative;width:min(100vw,56.25vh);height:min(100vh,177.78vw);max-width:520px;max-height:925px;overflow:hidden;isolation:isolate}
+.stars,.stars:before,.stars:after{position:absolute;inset:0;content:"";pointer-events:none;background-image:
+ radial-gradient(1px 1px at 12% 17%,#ffffff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 82% 13%,#ffffff 98%,transparent),
+ radial-gradient(1px 1px at 69% 58%,#e8f7ff 98%,transparent),
+ radial-gradient(1px 1px at 21% 72%,#ffffff 98%,transparent),
+ radial-gradient(1px 1px at 90% 83%,#d9f4ff 98%,transparent),
+ radial-gradient(1px 1px at 42% 34%,#ffffff 98%,transparent),
+ radial-gradient(1px 1px at 7% 49%,#ffffff 98%,transparent);
+opacity:.82}
+.stars:before{transform:translate(22px,31px) scale(1.2);opacity:.45}
+.stars:after{transform:translate(-17px,12px) scale(.8);opacity:.35}
+.header{position:absolute;top:6%;width:100%;text-align:center;z-index:5;letter-spacing:.22em;color:#fff1b7;font-size:clamp(15px,3.8vw,20px);font-weight:800;text-shadow:0 2px 5px #071827,0 0 18px #d7bd62}
+.sub{display:block;margin-top:10px;font-size:clamp(9px,2.4vw,11px);letter-spacing:.24em;color:#ffffff;font-weight:700;text-shadow:0 2px 4px #071827}
+.orbit{position:absolute;border:1px solid rgba(199,218,192,.13);border-radius:50%;transform:rotate(-27deg);pointer-events:none}
+.orbit.one{width:90%;height:36%;left:5%;top:27%}
+.orbit.two{width:80%;height:32%;left:10%;top:42%;transform:rotate(28deg)}
+.globe{position:absolute;width:48%;aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate}
+.globe canvas{width:100%;height:100%;display:block;border-radius:50%}
+.globe:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset -17px -8px 25px rgba(0,0,0,.6),inset 5px 5px 16px rgba(255,255,255,.22),0 0 24px var(--glow);border:1px solid rgba(255,255,255,.18)}
+.red{--glow:rgba(255,103,77,.48);left:8%;top:23%;width:47%}
+.green{--glow:rgba(77,255,145,.42);right:7%;top:47%;width:48%}
+.tag{
+ position:absolute !important;top:15.5% !important;
+ display:flex;align-items:center;justify-content:center;
+ width:41%;min-height:34px;padding:7px 4px;
+ border-radius:999px;white-space:nowrap;box-sizing:border-box;
+ letter-spacing:.055em;font-size:clamp(10px,2.65vw,14px);
+ line-height:1.1;font-weight:900;text-align:center;
+ text-shadow:0 2px 4px rgba(0,0,0,.95);
+ z-index:12 !important;
+}
+.tag.red{
+ left:6% !important;right:auto !important;
+ color:#fff7e8;
+ background:linear-gradient(180deg,#87382f,#48171d);
+ border:2px solid #ffd19a;
+ box-shadow:0 0 12px rgba(255,157,112,.85),inset 0 1px 3px rgba(255,255,255,.35);
+}
+.tag.green{
+ right:6% !important;left:auto !important;
+ color:#f2ffe9;
+ background:linear-gradient(180deg,#176d43,#073b30);
+ border:2px solid #baff86;
+ box-shadow:0 0 13px rgba(157,255,105,.9),inset 0 1px 3px rgba(255,255,255,.35);
+}
+.energy{position:absolute;width:72%;height:1px;left:14%;top:51%;background:linear-gradient(90deg,transparent,rgba(214,201,145,.7),transparent);transform:rotate(28deg);filter:drop-shadow(0 0 5px #c8b477)}
+.center-mark{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:42px;height:42px;border:1px solid rgba(224,206,142,.5);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px;background:rgba(3,12,13,.65);box-shadow:0 0 22px rgba(218,195,117,.22);z-index:3}
+.footer{position:absolute;bottom:5.5%;width:100%;text-align:center;color:#ffffff;font-size:clamp(9px,2.4vw,11px);letter-spacing:.2em;font-weight:700;text-shadow:0 2px 5px #06131e;z-index:5}
+.footer b{display:block;color:#fff0ad;font-size:clamp(11px,2.8vw,13px);letter-spacing:.24em;margin-bottom:12px;text-shadow:0 2px 5px #06131e}
+.site-button{position:absolute;z-index:8;left:50%;bottom:13.5%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:58%;padding:13px 25px;border-radius:999px;text-decoration:none;text-align:center;
+ color:#efffc0;background:linear-gradient(180deg,#284d24 0%,#123d24 48%,#092b20 100%);
+ border:2px solid #d8c66a;box-shadow:0 0 7px #d9c85c,0 0 18px rgba(169,255,65,.72),inset 0 1px 3px rgba(255,255,210,.65);
+ font-size:clamp(11px,3vw,14px);font-weight:900;letter-spacing:.18em;text-shadow:0 1px 3px #06150d;white-space:nowrap}
+.site-button:focus-visible{outline:3px solid #fff7bd;outline-offset:4px}
+.site-button:hover{filter:brightness(1.2);box-shadow:0 0 10px #f0df78,0 0 25px rgba(169,255,65,.95),inset 0 1px 4px rgba(255,255,210,.8)}
+@media (min-width:600px){.scene{border:1px solid rgba(210,220,190,.28);box-shadow:0 0 70px #000}}
+</style>
+</head>
+<body>
+<div class="scene">
+ <div class="stars"></div>
+ <div class="header">TWINVERSE GOSHEN<span class="sub">TWO WORLDS · ONE LIVING ECOSYSTEM</span></div>
+ <div class="orbit one"></div><div class="orbit two"></div>
+ <div class="energy"></div>
+ <div class="globe red"><canvas id="red"></canvas></div>
+ <div class="tag red">EMBER WORLD</div>
+ <div class="globe green"><canvas id="green"></canvas></div>
+ <div class="tag green">GAIA WORLD</div>
+ <a class="site-button" href="https://twingo.fun" target="_blank" rel="noopener noreferrer" aria-label="Visit Twingo dot fun">ENTER TWINVERSE</a>
+ <div class="center-mark">∞</div>
+ <div class="footer"><b>CONNECTED IN BALANCE</b>EXPLORE · CREATE · EVOLVE</div>
+</div>
+<script>
+const continents = [
+ [[-168,70],[-145,62],[-130,52],[-125,40],[-112,30],[-103,22],[-88,18],[-82,27],[-95,35],[-81,45],[-95,53],[-112,58],[-130,69]],
+ [[-82,12],[-70,8],[-58,-4],[-52,-18],[-61,-35],[-70,-54],[-78,-40],[-80,-20]],
+ [[-18,36],[-5,37],[10,34],[26,31],[34,18],[42,10],[39,-5],[30,-18],[20,-34],[8,-35],[-1,-22],[-12,-5],[-17,14]],
+ [[-10,36],[1,48],[18,55],[30,60],[48,56],[58,48],[42,39],[27,35],[12,37]],
+ [[35,70],[60,72],[88,68],[112,60],[135,53],[150,45],[145,32],[127,22],[112,8],[98,10],[84,22],[70,25],[55,35],[45,48]],
+ [[112,-11],[130,-10],[151,-20],[154,-35],[140,-43],[119,-35]],
+ [[-52,82],[-25,78],[-35,60],[-50,58],[-62,70]],
+ [[-8,58],[5,59],[2,51],[-7,50]]
+];
+function drawGlobe(canvas, theme, speed, startPhase){
+ const ctx=canvas.getContext('2d'); let phase=startPhase; let w,h,dpr;
+ const palettes=theme==='red'?{base:'#541d21',land:'#ff9877',land2:'#d85e50',grid:'rgba(255,190,160,.22)',rim:'#ff8068',light:'#ffb28d'}:
+ {base:'#073c31',land:'#82e9a1',land2:'#39a96d',grid:'rgba(180,255,204,.22)',rim:'#6affad',light:'#c0ffd0'};
+ function resize(){dpr=Math.min(devicePixelRatio||1,2);const r=canvas.getBoundingClientRect();w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function polygon(points,cx,cy,r,rot){
+   ctx.beginPath();let first=true;
+   for(const [lon,lat] of points){
+     let L=(lon+rot)*Math.PI/180, B=lat*Math.PI/180;
+     let x=Math.cos(B)*Math.sin(L), z=Math.cos(B)*Math.cos(L);
+     if(z<-.12) {first=true;continue}
+     let px=cx+x*r, py=cy-Math.sin(B)*r;
+     if(first){ctx.moveTo(px,py);first=false}else ctx.lineTo(px,py);
+   }ctx.closePath();ctx.fill();
+ }
+ function frame(){
+   const s=Math.min(w,h),r=s*.47,cx=w/2,cy=h/2;
+   ctx.clearRect(0,0,w,h);
+   const halo=ctx.createRadialGradient(cx-r*.2,cy-r*.35,r*.05,cx,cy,r*1.35);
+   halo.addColorStop(0,palettes.light);halo.addColorStop(.25,palettes.base);halo.addColorStop(1,'#010609');
+   ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+   ctx.fillStyle=halo;ctx.fillRect(cx-r,cy-r,r*2,r*2);
+   // longitude/latitude grid
+   ctx.strokeStyle=palettes.grid;ctx.lineWidth=.55;
+   for(let lat=-60;lat<=60;lat+=30){let yy=cy-Math.sin(lat*Math.PI/180)*r;let rx=Math.cos(lat*Math.PI/180)*r;ctx.beginPath();ctx.ellipse(cx,yy,rx,Math.max(1,r*.012),0,0,Math.PI*2);ctx.stroke()}
+   for(let lon=-75;lon<=75;lon+=30){let xoff=Math.sin(lon*Math.PI/180)*r;ctx.beginPath();ctx.ellipse(cx+xoff,cy,r*Math.cos(lon*Math.PI/180),r,.0,0,Math.PI*2);ctx.stroke()}
+   ctx.fillStyle=palettes.land;
+   continents.forEach((p,i)=>{ctx.fillStyle=i%2?palettes.land2:palettes.land;polygon(p,cx,cy,r,phase)});
+   // atmospheric highlight
+   const shine=ctx.createRadialGradient(cx-r*.38,cy-r*.48,1,cx-r*.18,cy-r*.2,r*1.2);
+   shine.addColorStop(0,'rgba(255,255,255,.34)');shine.addColorStop(.35,'rgba(255,255,255,.07)');shine.addColorStop(1,'rgba(0,0,0,.42)');
+   ctx.fillStyle=shine;ctx.fillRect(cx-r,cy-r,r*2,r*2);
+   ctx.restore();
+   ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle=palettes.rim;ctx.globalAlpha=.55;ctx.lineWidth=1.2;ctx.stroke();ctx.globalAlpha=1;
+   phase+=speed;requestAnimationFrame(frame);
+ }
+ resize();new ResizeObserver(resize).observe(canvas);frame();
+}
+drawGlobe(document.getElementById('red'),'red',.42,0);
+drawGlobe(document.getElementById('green'),'green',-.38,155);
+</script>
+</body></html>
